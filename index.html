@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Una propuesta especial ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Corazones -->
+    <div id="hearts-container"></div>
+
+    <!-- Aplicación -->
+    <main class="card">
+
+        <!-- PANTALLA 1 -->
+        <section class="screen active" id="screen1">
+
+            <div class="icon heartbeat">
+                💌
+            </div>
+
+            <p class="small-text">
+                Tengo algo que preguntarte...
+            </p>
+
+            <h1>
+                UNA PROPUESTA<br>
+                ESPECIAL ❤️
+            </h1>
+
+            <p class="description">
+                Pero decidí que mandarte simplemente
+                "oye, tengo una pregunta" era demasiado aburrido.
+            </p>
+
+            <button onclick="nextScreen(2)">
+                Ver propuesta 💗
+            </button>
+
+        </section>
+
+
+        <!-- PANTALLA 2 -->
+        <section class="screen" id="screen2">
+
+            <div class="icon">
+                👀
+            </div>
+
+            <p class="small-text">
+                Después de analizar cuidadosamente
+                la situación...
+            </p>
+
+            <h2>
+                He llegado a una conclusión.
+            </h2>
+
+            <p class="description">
+                Creo que hay una persona que podría
+                ocupar un puesto bastante importante.
+            </p>
+
+            <div class="job-card">
+
+                <span>
+                    📋 PUESTO DISPONIBLE
+                </span>
+
+                <strong>
+                    Novia falsa ❤️
+                </strong>
+
+            </div>
+
+            <button onclick="nextScreen(3)">
+                Ver condiciones 😏
+            </button>
+
+        </section>
+
+
+        <!-- PANTALLA 3 -->
+        <section class="screen" id="screen3">
+
+            <div class="icon">
+                📋❤️
+            </div>
+
+            <h2>
+                CONDICIONES DEL PUESTO
+            </h2>
+
+            <div class="conditions">
+
+                <div>
+                    ❤️ Recibir atención preferencial
+                </div>
+
+                <div>
+                    😂 Soportar conversaciones absurdas
+                </div>
+
+                <div>
+                    😏 Beneficios exclusivos
+                </div>
+
+                <div>
+                    🤫 Absoluta confidencialidad
+                </div>
+
+                <div>
+                    ✨ Disfrutar momentos bonitos
+                </div>
+
+            </div>
+
+            <p class="description small-description">
+                La remuneración todavía está en negociación,
+                pero prometo que vale la pena. 👀
+            </p>
+
+            <button onclick="nextScreen(4)">
+                Continuar 💌
+            </button>
+
+        </section>
+
+
+        <!-- PANTALLA 4 -->
+        <section class="screen" id="screen4">
+
+            <div class="icon big-heart heartbeat">
+                ❤️
+            </div>
+
+            <p class="small-text">
+                Y ahora sí...
+            </p>
+
+            <h1>
+                LA PREGUNTA<br>
+                IMPORTANTE
+            </h1>
+
+            <p class="question">
+                ¿Quieres ser
+            </p>
+
+            <h2 class="proposal">
+                MI NOVIA FALSA? ❤️
+            </h2>
+
+            <div class="buttons-area">
+
+                <button
+                    class="yes-button"
+                    onclick="acceptProposal()"
+                >
+                    SÍ ❤️
+                </button>
+
+                <button
+                    class="no-button"
+                    id="noButton"
+                >
+                    NO 😏
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Una de estas opciones parece no querer
+                quedarse quieta... 😂
+            </p>
+
+        </section>
+
+
+        <!-- PANTALLA 5 -->
+        <section class="screen" id="screen5">
+
+            <div class="icon celebration-icon">
+                🎉
+            </div>
+
+            <h1>
+                ¡SOLICITUD<br>
+                ACEPTADA!
+            </h1>
+
+            <p class="description">
+                Después de una exhaustiva evaluación,
+                has sido oficialmente seleccionada.
+            </p>
+
+            <div class="contract">
+
+                <p>
+                    <span>❤️ CARGO</span>
+                    <strong>Mi novia falsa</strong>
+                </p>
+
+                <p>
+                    <span>📅 DURACIÓN</span>
+                    <strong>Indefinida 👀</strong>
+                </p>
+
+                <p>
+                    <span>✨ BENEFICIOS</span>
+                    <strong>Confidenciales 🤫</strong>
+                </p>
+
+            </div>
+
+            <p class="final-message">
+                Gracias por aceptar este importante cargo. ❤️
+            </p>
+
+            <button onclick="finalScreen()">
+                Continuar 💌
+            </button>
+
+        </section>
+
+
+        <!-- PANTALLA FINAL -->
+        <section class="screen" id="screen6">
+
+            <div class="icon heartbeat">
+                🥰
+            </div>
+
+            <h1>
+                Entonces queda<br>
+                decidido.
+            </h1>
+
+            <p class="description">
+                Oficialmente tienes un nuevo cargo...
+            </p>
+
+            <h2 class="final-title">
+                MI NOVIA FALSA ❤️
+            </h2>
+
+            <p class="description">
+                Ahora solo queda cumplir con nuestras
+                obligaciones contractuales. 😏
+            </p>
+
+            <div class="final-hearts">
+                ❤️ 💕 💗 💖 💘
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

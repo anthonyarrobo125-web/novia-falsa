@@ -1,0 +1,682 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #4b142b 0%,
+            #1b0710 45%,
+            #080308 100%
+        );
+
+    color: #fff5f8;
+}
+
+
+/* =====================================================
+   CORAZONES DE FONDO
+===================================================== */
+
+#hearts-container {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+
+    bottom: -40px;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    opacity: 0.55;
+
+    animation-name: floatHeart;
+
+    animation-timing-function: linear;
+
+    animation-fill-mode: forwards;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.55;
+    }
+
+    90% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform:
+            translateY(-115vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   TARJETA PRINCIPAL
+===================================================== */
+
+.card {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(92vw, 430px);
+
+    height: min(92vh, 700px);
+
+    min-height: 600px;
+
+    padding: 30px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.09),
+            rgba(255,255,255,0.035)
+        );
+
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        0.14
+    );
+
+    box-shadow:
+        0 25px 80px rgba(
+            0,
+            0,
+            0,
+            0.6
+        );
+
+    backdrop-filter: blur(20px);
+}
+
+
+/* =====================================================
+   PANTALLAS
+===================================================== */
+
+.screen {
+    width: 100%;
+    max-width: 350px;
+
+    display: none;
+
+    text-align: center;
+
+    animation:
+        screenAppear
+        0.55s
+        ease;
+}
+
+.screen.active {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+@keyframes screenAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   ICONOS
+===================================================== */
+
+.icon {
+    font-size: 58px;
+
+    line-height: 1;
+
+    margin-bottom: 18px;
+}
+
+.big-heart {
+    font-size: 72px;
+}
+
+.heartbeat {
+    animation:
+        heartbeat
+        1.6s
+        infinite
+        ease-in-out;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* =====================================================
+   TEXTOS
+===================================================== */
+
+.small-text {
+    margin-bottom: 12px;
+
+    color: #ffb0c5;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+h1 {
+    margin-bottom: 18px;
+
+    color: #fff5f8;
+
+    font-size: 32px;
+
+    line-height: 1.12;
+
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    margin-bottom: 18px;
+
+    color: #fff5f8;
+
+    font-size: 25px;
+
+    line-height: 1.2;
+}
+
+.description {
+    max-width: 330px;
+
+    margin-bottom: 20px;
+
+    color: #e8d6dd;
+
+    font-size: 15px;
+
+    line-height: 1.65;
+}
+
+.small-description {
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+.question {
+    margin-bottom: 5px;
+
+    color: #e8d6dd;
+
+    font-size: 19px;
+}
+
+.proposal {
+    margin-bottom: 22px;
+
+    color: #ff8fac;
+
+    font-size: 27px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+button {
+    border: none;
+
+    outline: none;
+
+    border-radius: 50px;
+
+    padding: 14px 28px;
+
+    min-width: 210px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f81,
+            #d9265b
+        );
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(
+            255,
+            50,
+            110,
+            0.25
+        );
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform:
+        translateY(-3px)
+        scale(1.02);
+
+    box-shadow:
+        0 14px 35px rgba(
+            255,
+            50,
+            110,
+            0.4
+        );
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+/* =====================================================
+   TARJETA DEL PUESTO
+===================================================== */
+
+.job-card {
+    width: 100%;
+
+    margin: 8px 0 22px;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.06
+        );
+
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        0.1
+    );
+}
+
+.job-card span {
+    margin-bottom: 7px;
+
+    color: #e8a9bb;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.job-card strong {
+    color: #fff5f8;
+
+    font-size: 22px;
+}
+
+
+/* =====================================================
+   CONDICIONES
+===================================================== */
+
+.conditions {
+    width: 100%;
+
+    margin: 3px 0 14px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.conditions div {
+    width: 100%;
+
+    padding: 10px 13px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.055
+        );
+
+    color: #e8d6dd;
+
+    font-size: 13px;
+
+    line-height: 1.3;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   ÁREA DE BOTONES SÍ / NO
+===================================================== */
+
+.buttons-area {
+    position: relative;
+
+    width: 300px;
+
+    height: 110px;
+
+    margin-top: 4px;
+}
+
+.yes-button,
+.no-button {
+    position: absolute;
+
+    min-width: 105px;
+
+    padding: 13px 20px;
+}
+
+.yes-button {
+    left: 25px;
+
+    top: 20px;
+}
+
+.no-button {
+    left: 170px;
+
+    top: 20px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.09
+        );
+
+    box-shadow: none;
+
+    color: #eadbe1;
+}
+
+.no-button:hover {
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.09
+        );
+}
+
+.hint {
+    margin-top: 2px;
+
+    color: #c9aeb8;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   CONTRATO
+===================================================== */
+
+.contract {
+    width: 100%;
+
+    margin: 5px 0 16px;
+
+    padding: 14px 18px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.055
+        );
+
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        0.09
+    );
+}
+
+.contract p {
+    margin: 8px 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.contract span {
+    color: #e7a4b8;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+.contract strong {
+    color: #fff5f8;
+
+    font-size: 14px;
+}
+
+.final-message {
+    margin-bottom: 18px;
+
+    color: #ffabc0;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final-title {
+    margin-bottom: 18px;
+
+    color: #ff82a4;
+
+    font-size: 28px;
+}
+
+.final-hearts {
+    margin-top: 8px;
+
+    color: #ff7098;
+
+    font-size: 24px;
+
+    letter-spacing: 3px;
+
+    animation:
+        heartbeat
+        2s
+        infinite;
+}
+
+
+/* =====================================================
+   MÓVILES
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .card {
+        width: 92vw;
+
+        height: 92vh;
+
+        min-height: 0;
+
+        padding: 25px 20px;
+
+        border-radius: 26px;
+    }
+
+    .screen {
+        max-width: 315px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .icon {
+        font-size: 52px;
+    }
+
+    .big-heart {
+        font-size: 65px;
+    }
+
+    .buttons-area {
+        width: 285px;
+    }
+
+    .yes-button {
+        left: 20px;
+    }
+
+    .no-button {
+        left: 160px;
+    }
+}
